@@ -18,7 +18,10 @@ export const content = {
       id: "faq_location",
       title: "📍 איפה אתם?",
       keywords: ["איפה", "כתובת", "מיקום", "להגיע", "מגיעים", "נמצאים", "איסוף"],
-      answer: "אנחנו ברחוב הרטום 8 📍",
+      answer:
+        "אנחנו ברחוב הרטום 8, ירושלים 📍\n\n" +
+        "ניווט ב-Waze:\nhttps://waze.com/ul?q=%D7%94%D7%A8%D7%98%D7%95%D7%9D%208%2C%20%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D&navigate=yes\n\n" +
+        "גוגל מפות:\nhttps://www.google.com/maps/search/?api=1&query=%D7%94%D7%A8%D7%98%D7%95%D7%9D%208%2C%20%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
     },
     {
       id: "faq_how",

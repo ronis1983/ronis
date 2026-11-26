@@ -13,7 +13,7 @@ export const config = {
   },
 
   ownerPhone: process.env.OWNER_PHONE || "",
-  businessName: process.env.BUSINESS_NAME || "סטודיו לעיצוב אלבומים",
+  businessName: process.env.BUSINESS_NAME || "רוט אלבומים",
 
   // הכתובת הציבורית של השרת (לקישורי העלאה), למשל https://my-album-bot.onrender.com
   publicUrl: (process.env.PUBLIC_URL || "http://localhost:3000").replace(/\/$/, ""),
