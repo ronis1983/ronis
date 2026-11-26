@@ -10,7 +10,8 @@ export const photosDir = (phone) => path.join(customerDir(phone), "photos");
 
 const emptyState = () => ({
   photos: [], // [{ file, receivedAt, caption }]
-  history: [], // שיחה עם הסוכן: הודעות טקסט בלבד
+  options: { title: "", subtitle: "", background: "white", cover: null, excluded: [], seed: 1 },
+  stage: null, // למשל "awaiting_title" כשמחכים שהלקוח יכתוב כותרת
   plan: null, // תוכנית העיצוב האחרונה
   version: 0, // מספר גרסת האלבום שנשלחה
   paused: false, // true = בעל העסק לקח את השיחה, הבוט שותק

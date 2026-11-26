@@ -58,3 +58,43 @@ export function verifySignature(rawBody, header) {
   return given.length === expected.length &&
     crypto.timingSafeEqual(Buffer.from(given, "hex"), Buffer.from(expected, "hex"));
 }
+
+/** הודעה עם עד 3 כפתורים. buttons: [{ id, title }] (כותרת עד 20 תווים) */
+export function sendButtons(to, body, buttons) {
+  return post(`${phoneNumberId}/messages`, {
+    messaging_product: "whatsapp",
+    to,
+    type: "interactive",
+    interactive: {
+      type: "button",
+      body: { text: body.slice(0, 1024) },
+      action: {
+        buttons: buttons.slice(0, 3).map((b) => ({ type: "reply", reply: { id: b.id, title: b.title.slice(0, 20) } })),
+      },
+    },
+  });
+}
+
+/** תפריט רשימה עם עד 10 אפשרויות. rows: [{ id, title, description? }] */
+export function sendList(to, body, buttonLabel, rows) {
+  return post(`${phoneNumberId}/messages`, {
+    messaging_product: "whatsapp",
+    to,
+    type: "interactive",
+    interactive: {
+      type: "list",
+      body: { text: body.slice(0, 4096) },
+      action: {
+        button: buttonLabel.slice(0, 20),
+        sections: [{
+          title: "אפשרויות",
+          rows: rows.slice(0, 10).map((r) => ({
+            id: r.id,
+            title: r.title.slice(0, 24),
+            ...(r.description ? { description: r.description.slice(0, 72) } : {}),
+          })),
+        }],
+      },
+    },
+  });
+}

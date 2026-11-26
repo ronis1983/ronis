@@ -1,7 +1,7 @@
 {
   "name": "album-whatsapp-agent",
   "version": "1.0.0",
-  "description": "סוכן WhatsApp שמעצב אלבומי תמונות, מבוסס Claude",
+  "description": "בוט WhatsApp חינמי שמעצב אלבומי תמונות",
   "type": "module",
   "main": "src/server.js",
   "scripts": {
@@ -12,7 +12,6 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.14.0",
     "adm-zip": "^0.5.18",
     "dotenv": "^16.4.5",
     "express": "^4.21.2",

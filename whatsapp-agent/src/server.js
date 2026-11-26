@@ -1,11 +1,11 @@
 import express from "express";
 import multer from "multer";
 import { config } from "./config.js";
-import { sendText, sendDocument, markRead, verifySignature } from "./whatsapp.js";
-import { handleMessage, noteEvent } from "./agent.js";
+import { sendText, sendDocument, sendButtons, sendList, markRead, verifySignature } from "./whatsapp.js";
+import { handle, afterPhotosMenu } from "./bot.js";
 import { loadState, saveState, withLock } from "./store.js";
 import { storeImage } from "./importer.js";
-import { phoneFromToken } from "./upload-link.js";
+import { phoneFromToken, uploadUrl } from "./upload-link.js";
 import { uploadPage } from "./upload-page.js";
 
 const app = express();
@@ -13,8 +13,12 @@ const app = express();
 // ערוץ שליחה אמיתי ללקוח דרך WhatsApp
 const channel = (phone) => ({
   text: (msg) => sendText(phone, msg),
+  buttons: (body, buttons) => sendButtons(phone, body, buttons),
+  list: (body, label, rows) => sendList(phone, body, label, rows),
   document: (buf, filename, caption) => sendDocument(phone, buf, filename, caption),
   owner: (msg) => (config.ownerPhone ? sendText(config.ownerPhone, msg) : Promise.resolve()),
+  ownerDocument: (buf, filename) =>
+    config.ownerPhone ? sendDocument(config.ownerPhone, buf, filename) : Promise.resolve(),
 });
 
 // ---------- Webhook של WhatsApp ----------
@@ -43,20 +47,23 @@ app.post("/webhook", express.raw({ type: "*/*", limit: "5mb" }), (req, res) => {
       }
 });
 
-function describeIncoming(msg) {
+// הופך הודעה נכנסת ל-{ text, id }. id = לחיצה על כפתור או בחירה מתפריט
+function parseIncoming(msg) {
   switch (msg.type) {
-    case "text": return msg.text.body;
-    case "image": return `[הלקוח שלח תמונה ישירות בוואטסאפ${msg.image?.caption ? `: ${msg.image.caption}` : ""}]`;
-    case "document": return `[הלקוח שלח קובץ בוואטסאפ: ${msg.document?.filename || ""}]`;
-    case "interactive": return msg.interactive?.button_reply?.title || msg.interactive?.list_reply?.title || "";
-    case "button": return msg.button?.text || "";
-    default: return `[הלקוח שלח הודעה מסוג ${msg.type}]`;
+    case "text": return { text: msg.text.body };
+    case "interactive": {
+      const r = msg.interactive?.button_reply || msg.interactive?.list_reply;
+      return { id: r?.id || "", text: r?.title || "" };
+    }
+    case "button": return { text: msg.button?.text || "" };
+    default: return { text: "", media: msg.type }; // תמונה, קובץ, הקלטה וכו'
   }
 }
 
 async function onIncoming(msg) {
   const phone = msg.from;
-  const text = describeIncoming(msg);
+  const input = parseIncoming(msg);
+  const text = input.text;
   markRead(msg.id);
 
   // פקודות של בעל העסק: "/pause 9725..." מעביר שיחה אליך, "/resume 9725..." מחזיר לבוט
@@ -73,9 +80,13 @@ async function onIncoming(msg) {
   await withLock(phone, async () => {
     const state = await loadState(phone);
     if (state.paused) return;
+    const send = channel(phone);
     try {
-      const reply = await handleMessage({ phone, state, send: channel(phone) }, text);
-      await sendText(phone, reply);
+      if (input.media === "image" || input.media === "document") {
+        await send.text("תודה! 🙏 וואטסאפ מקטין את איכות התמונות, אז עדיף להעלות אותן כאן, באיכות מלאה:\n" + uploadUrl(phone));
+      } else {
+        await handle({ phone, state, send }, input);
+      }
     } catch (err) {
       console.error(err);
       await sendText(phone, "אופס, משהו השתבש אצלי. נסה שוב בעוד רגע 🙏");
@@ -112,10 +123,7 @@ app.post("/upload/:token/done", async (req, res) => {
   res.sendStatus(200);
   await withLock(phone, async () => {
     const state = await loadState(phone);
-    const text = `קיבלתי! יש לי עכשיו ${state.photos.length} תמונות 📸\nיש כותרת לכריכה (שמות, תאריך)? או שאתחיל לעצב?`;
-    noteEvent(state, `הלקוח סיים להעלות תמונות בדף ההעלאה. סה"כ ${state.photos.length} תמונות.`, text);
-    await saveState(phone, state);
-    if (!state.paused) await sendText(phone, text).catch((e) => console.error(e));
+    if (!state.paused) await afterPhotosMenu(channel(phone), state).catch((e) => console.error(e));
   });
 });
 
