@@ -325,23 +325,7 @@
            "size": 100,
            "sizes": []
           },
-          "flex_direction": "column",
-          "motion_fx_motion_fx_scrolling": "yes",
-          "motion_fx_translateY_effect": "yes",
-          "motion_fx_translateY_direction": "negative",
-          "motion_fx_translateY_speed": {
-           "unit": "px",
-           "size": 1,
-           "sizes": []
-          },
-          "motion_fx_translateY_affectedRange": {
-           "unit": "%",
-           "size": "",
-           "sizes": {
-            "start": 0,
-            "end": 100
-           }
-          }
+          "flex_direction": "column"
          },
          "elements": [
           {
@@ -479,23 +463,7 @@
            "size": 100,
            "sizes": []
           },
-          "flex_direction": "column",
-          "motion_fx_motion_fx_scrolling": "yes",
-          "motion_fx_translateY_effect": "yes",
-          "motion_fx_translateY_direction": "negative",
-          "motion_fx_translateY_speed": {
-           "unit": "px",
-           "size": 2,
-           "sizes": []
-          },
-          "motion_fx_translateY_affectedRange": {
-           "unit": "%",
-           "size": "",
-           "sizes": {
-            "start": 0,
-            "end": 100
-           }
-          }
+          "flex_direction": "column"
          },
          "elements": [
           {
@@ -633,23 +601,7 @@
            "size": 100,
            "sizes": []
           },
-          "flex_direction": "column",
-          "motion_fx_motion_fx_scrolling": "yes",
-          "motion_fx_translateY_effect": "yes",
-          "motion_fx_translateY_direction": "negative",
-          "motion_fx_translateY_speed": {
-           "unit": "px",
-           "size": 3,
-           "sizes": []
-          },
-          "motion_fx_translateY_affectedRange": {
-           "unit": "%",
-           "size": "",
-           "sizes": {
-            "start": 0,
-            "end": 100
-           }
-          }
+          "flex_direction": "column"
          },
          "elements": [
           {
@@ -970,23 +922,7 @@
            "size": 100,
            "sizes": []
           },
-          "flex_direction": "column",
-          "motion_fx_motion_fx_scrolling": "yes",
-          "motion_fx_translateY_effect": "yes",
-          "motion_fx_translateY_direction": "negative",
-          "motion_fx_translateY_speed": {
-           "unit": "px",
-           "size": 1,
-           "sizes": []
-          },
-          "motion_fx_translateY_affectedRange": {
-           "unit": "%",
-           "size": "",
-           "sizes": {
-            "start": 0,
-            "end": 100
-           }
-          }
+          "flex_direction": "column"
          },
          "elements": [
           {
@@ -1154,23 +1090,7 @@
            "size": 100,
            "sizes": []
           },
-          "flex_direction": "column",
-          "motion_fx_motion_fx_scrolling": "yes",
-          "motion_fx_translateY_effect": "yes",
-          "motion_fx_translateY_direction": "negative",
-          "motion_fx_translateY_speed": {
-           "unit": "px",
-           "size": 2,
-           "sizes": []
-          },
-          "motion_fx_translateY_affectedRange": {
-           "unit": "%",
-           "size": "",
-           "sizes": {
-            "start": 0,
-            "end": 100
-           }
-          }
+          "flex_direction": "column"
          },
          "elements": [
           {
@@ -1338,23 +1258,7 @@
            "size": 100,
            "sizes": []
           },
-          "flex_direction": "column",
-          "motion_fx_motion_fx_scrolling": "yes",
-          "motion_fx_translateY_effect": "yes",
-          "motion_fx_translateY_direction": "negative",
-          "motion_fx_translateY_speed": {
-           "unit": "px",
-           "size": 3,
-           "sizes": []
-          },
-          "motion_fx_translateY_affectedRange": {
-           "unit": "%",
-           "size": "",
-           "sizes": {
-            "start": 0,
-            "end": 100
-           }
-          }
+          "flex_direction": "column"
          },
          "elements": [
           {

@@ -207,13 +207,13 @@ features = []
 for n, (t, d) in enumerate([("עיצוב", "עיצוב נקי וברור שמדבר בשפה של העסק שלכם ומוביל את הגולש לפעולה."),
                             ("בנייה", "קוד קל ומהיר, מותאם לכל מסך, כך שהאתר נטען מיד ועובד בכל מכשיר."),
                             ("תוצאות", "אתר שלא רק יפה אלא מביא פניות ולקוחות חדשים.")], 1):
-    features.append(container({**card_style, **fx(n)}, [
+    features.append(container({**card_style}, [
         text("<p>0%d</p>" % n, "#eebf00", 20, 800), heading(t, "h3", "#d3d3d3", 28, 600), text("<p>%s</p>" % d, "#c3c3c3", 20, 400)]))
 
 projects = []
 for n, (name, kind, c1, c2) in enumerate([("שם הפרויקט", "אתר תדמית לעסק", "#7b0909", "#151515"), ("שם הפרויקט", "חנות אונליין", "#eebf00", "#3a2a00"),
                                           ("שם הפרויקט", "דף נחיתה", "#555555", "#111111")], 1):
-    projects.append(container({**card_style, **fx(n), "padding": box(16, 16, 24, 16)}, [
+    projects.append(container({**card_style, "padding": box(16, 16, 24, 16)}, [
         container({"min_height": px(200), "background_background": "gradient", "background_color": c1, "background_color_b": c2,
                    "background_gradient_type": "linear", "background_gradient_angle": {"unit": "deg", "size": 135, "sizes": []}, "border_radius": box(8),
                    "margin": box(0, 0, 16, 0)}),
