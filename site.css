@@ -132,11 +132,11 @@ a { color: inherit; text-decoration: none; }
     --lift: 0px;                                     /* raise the figure so its top reaches into the black top band (0 = just below the menu) */
     --top: calc(var(--header-h) + 12px - var(--lift));  /* the visible figure starts just below the menu, minus the lift ... */
     --bottom: 28px;                                  /* ... and ends just above the bottom edge */
-    /* The video (768 x 1168) has transparent margins (2.7% top, 2.0% bottom) and its visible part is 95.4% of its height,
+    /* The video (1024 x 1536) has transparent margins (3.3% top, 1.8% bottom) and its visible part is 94.9% of its height,
        so the box is sized to make the VISIBLE figure fill exactly the space between --top and --bottom. */
     --ch: min(
-        calc((100vh - var(--top) - var(--bottom)) / 0.954),
-        calc((100vw - 2 * var(--edge) - 16px - var(--tw) - var(--gap)) * 1.5209),
+        calc((100vh - var(--top) - var(--bottom)) / 0.949),
+        calc((100vw - 2 * var(--edge) - 16px - var(--tw) - var(--gap)) * 1.5),
         var(--ch-max, 100000px)
     );
     position: absolute;
@@ -151,15 +151,15 @@ a { color: inherit; text-decoration: none; }
 @supports (height: 100svh) {
     .hero-inner {
         --ch: min(
-            calc((100svh - var(--top) - var(--bottom)) / 0.954),
-            calc((100vw - 2 * var(--edge) - 16px - var(--tw) - var(--gap)) * 1.5209),
+            calc((100svh - var(--top) - var(--bottom)) / 0.949),
+            calc((100vw - 2 * var(--edge) - 16px - var(--tw) - var(--gap)) * 1.5),
             var(--ch-max, 100000px)
         );
     }
 }
-/* the source video is 768 px wide: on 2x screens keep it at most ~1.25x upscaled so it never gets soft */
+/* the source video is 1024 px wide: on 2x screens keep it at most ~1.25x upscaled so it never gets soft */
 @media (min-resolution: 2dppx) {
-    .hero-inner { --ch-max: 730px; }
+    .hero-inner { --ch-max: 960px; }
 }
 
 .hero-content {
@@ -222,8 +222,8 @@ a { color: inherit; text-decoration: none; }
     position: relative;
     isolation: isolate;
     height: var(--ch);
-    width: calc(var(--ch) * 0.6575);                /* video aspect ratio 768 : 1168 */
-    margin-bottom: calc(var(--ch) * -0.02);         /* transparent bottom margin of the video */
+    width: calc(var(--ch) * 2 / 3);                 /* video aspect ratio 1024 : 1536 */
+    margin-bottom: calc(var(--ch) * -0.018);        /* transparent bottom margin of the video */
     pointer-events: none;
 }
 /* shadow cast on the pavement: a dark contact patch under each sandal plus a softer pool between them
